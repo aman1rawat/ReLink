@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReLink - URL Shortener</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <h1>ReLink</h1>
+    <p class="subtitle">Shorten your URLs instantly</p>
+
+    <form id="shortenForm">
+        <div class="input-group">
+            <label for="longUrl">Enter your long URL</label>
+            <input
+                    type="text"
+                    id="longUrl"
+                    name="longUrl"
+                    placeholder="https://example.com/very/long/url"
+                    required
+            >
+        </div>
+
+        <div class="input-group">
+            <label for="customKey">Custom short key (optional)</label>
+            <input
+                    type="text"
+                    id="customKey"
+                    name="customKey"
+                    placeholder="exactly 7 characters (e.g., mylink1)"
+                    maxlength="7"
+            >
+            <small class="hint">Leave empty for random key, or enter exactly 7 alphanumeric characters</small>
+        </div>
+
+        <button type="submit" id="submitBtn">
+            <span id="btnText">Shorten URL</span>
+        </button>
+    </form>
+
+    <div id="resultContainer" class="result-container">
+        <div class="result-label" id="resultLabel">Your shortened URL:</div>
+        <div class="result-content">
+            <div class="result-url" id="resultUrl"></div>
+            <button class="copy-btn" id="copyBtn" onclick="copyToClipboard()">Copy</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
